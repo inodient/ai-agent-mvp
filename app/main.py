@@ -208,6 +208,19 @@ def agent_ingest_run(topic: str, language: str = "en", max_results: int = 5):
 #     return {"hits": state.get("merged_hits", state.get("hits", [])), "answer": state.get("answer")}
 
 
+# @app.post("/agent/query")
+# def agent_query(req: QueryRequest):
+#     graph = build_query_graph()
+#     state = graph.invoke({
+#         "query": req.query,
+#         "top_k": req.top_k,
+#         "language": req.language,
+#         "topic": req.topic, # type: ignore
+#         "use_llm": req.use_llm
+#     })
+#     return {"hits": state.get("merged_hits", state.get("hits", [])), "answer": state.get("answer")}
+
+
 @app.post("/agent/query")
 def agent_query(req: QueryRequest):
     out = QUERY_AGENT.invoke({
