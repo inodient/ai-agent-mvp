@@ -1,1 +1,18 @@
+# env
 .env
+backend/.env
+/workspace/backend/.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.venv*/
+.ipynb_checkpoints/
+
+# data artifacts
+backend/data/
+qdrant_storage/
+
+# OS
+.DS_Store
